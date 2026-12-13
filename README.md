@@ -1,37 +1,20 @@
-# [Regex Vis](https://regex-vis.com)
-🎨 Regex visualizer & editor
+# Regex Vis for Takosumi / Takoform Edge
 
-## Preview
-![regex-vis](https://user-images.githubusercontent.com/27432981/180222745-da4671c6-8e0e-44f2-818f-25d5fa237956.gif)
+An interactive visual regular expression editor and railroad-diagram visualizer for building, understanding, and testing regex patterns in the browser.
 
+This repository is a Takosumi-packaged fork of [Bowen7/regex-vis](https://github.com/Bowen7/regex-vis) by Bowen, licensed under the **MIT** license.
 
-## Features
-- Visualizing regular expressions
-- Visual editing of regular expressions
-- Testing of regular expressions.
+## Deployment Architecture (Static-Only `WorkerVersion`)
 
-## Blog
-- [English](https://www.bowencodes.com/post/regex-vis_en)
-- [Chinese](https://www.bowencodes.com/post/regex-vis)
+This package deploys Regex Vis to [Takosumi](https://takosumi.com) / Takoform Edge using a **true static-only `WorkerVersion`** (`handlers = []`, `run_worker_first = false`, zero Worker code bundles, zero WfP scripts):
 
-## Contribution Guide
+- Built directly from upstream source into `deploy/takoform-edge-v1/artifacts/assets/`.
+- Pinned via an immutable SHA-256 `StaticAssetBundle/1.0.0` manifest (`deploy/takoform-edge-v1/artifacts/assets-manifest.json`).
+- OpenTofu module in `deploy/takoform-edge-v1/` targeting `registry.opentofu.org/takos-inc/edge` (`~> 1.0`).
+- Runs 100% client-side in your browser — no backend server or external storage required.
 
-[Contribution Guide](https://github.com/Bowen7/regex-vis/blob/master/.github/CONTRIBUTING.md)
+## Upstream & License
 
-## Feedback
-
-- [Report a bug](https://github.com/Bowen7/regex-vis/issues)
-- You can also [open a new discussion](https://github.com/Bowen7/regex-vis/discussions) to ask questions about this repository or get help.
-
-## License
-
-[MIT](https://choosealicense.com/licenses/mit/)
-
-## Thanks
-
-This project is tested with BrowserStack.
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=bowen7/regex-vis&type=Date)](https://star-history.com/#bowen7/regex-vis&Date)
-
+- **Upstream repository**: https://github.com/Bowen7/regex-vis
+- **Upstream author / copyright**: Bowen
+- **License**: MIT (see upstream license file in this repository)

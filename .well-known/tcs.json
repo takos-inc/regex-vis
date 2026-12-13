@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "tcs.repo/v1",
+  "id": "regex-vis",
+  "modulePath": "deploy/takoform-edge-v1",
+  "kind": "worker",
+  "surface": "service",
+  "provider": "edge",
+  "category": "developer",
+  "tags": [
+    "developer",
+    "regex",
+    "visualizer",
+    "editor",
+    "testing"
+  ],
+  "suggestedName": "regex-vis",
+  "name": {
+    "ja": "Regex Vis",
+    "en": "Regex Vis"
+  },
+  "description": {
+    "ja": "正規表現の構造を視覚的な図として表示しながら、対話的に編集・テストできるオープンソースの正規表現ビジュアライザ＆エディタです。日本語 UI にも対応します。",
+    "en": "An interactive visual regular expression editor and diagram visualizer for understanding, editing, and testing regex patterns in the browser."
+  },
+  "badge": {
+    "ja": "すぐ使える",
+    "en": "Ready"
+  },
+  "iconUrl": "public/favicon.png"
+}
