@@ -14,28 +14,20 @@ function navLinkClassName({ isActive }: { isActive: boolean }) {
 const Header = memo(() => {
   const { t } = useTranslation()
   return (
-    <header className="h-[64px] flex items-center justify-between border-b">
-      <div className="flex items-center space-x-6">
-        <Link to="/" className="ml-9 pr-2">
+    <header className="grid min-h-[64px] grid-cols-[minmax(0,1fr)_auto] grid-rows-[40px_auto] items-center gap-x-2 border-b px-2 py-2 sm:flex sm:h-[64px] sm:shrink-0 sm:justify-between sm:gap-2 sm:px-0 sm:py-0">
+      <div className="flex min-w-0 items-center space-x-3 sm:space-x-6">
+        <Link to="/" className="pr-0 sm:ml-9 sm:pr-2">
           <div className="flex items-center">
-            <Logo width={32} height={32} className="mr-4" />
+            <Logo width={32} height={32} className="mr-2 sm:mr-4" />
             <span className="font-bold">Regex Vis</span>
           </div>
         </Link>
-        <NavLink
-          to="/"
-          className={navLinkClassName}
-        >
-          {t('Home')}
-        </NavLink>
-        <NavLink
-          to="/samples"
-          className={navLinkClassName}
-        >
-          {t('Samples')}
-        </NavLink>
       </div>
-      <div className="flex items-center text-sm mr-9 space-x-2">
+      <nav className="col-span-2 row-start-2 flex items-center gap-4 px-1 pb-1 sm:order-none sm:col-auto sm:row-auto sm:px-0 sm:pb-0 sm:space-x-6 sm:gap-0">
+        <NavLink to="/" className={navLinkClassName}>{t('Home')}</NavLink>
+        <NavLink to="/samples" className={navLinkClassName}>{t('Samples')}</NavLink>
+      </nav>
+      <div className="flex shrink-0 items-center text-sm space-x-1 sm:mr-9 sm:space-x-2">
         <LanguageSelect />
         <a
           href="https://github.com/Bowen7/regex-vis"

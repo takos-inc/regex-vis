@@ -57,13 +57,13 @@ const RegexInput: React.FC<Props> = ({
   }
   return (
     <div className={clsx('px-4 py-8 flex justify-center', className)}>
-      <div className="max-w-4xl flex-1 flex flex-col items-center space-y-4">
+      <div className="max-w-4xl min-w-0 flex-1 flex flex-col items-center space-y-4">
         <div className="flex w-full justify-center">
           <Input
             data-testid="regex-input"
             value={regex === null ? '' : regex}
             placeholder={t('Input a regular expression')}
-            className={clsx('flex-1 font-mono', { 'rounded-r-none': flagShow })}
+            className={clsx('min-w-0 flex-1 font-mono', { 'rounded-r-none': flagShow })}
             onChange={onChange}
             onKeyDown={handleKeyDown}
           />
@@ -86,7 +86,7 @@ const RegexInput: React.FC<Props> = ({
           </TooltipProvider>
         </div>
         {regex !== '' && (
-          <div className="flex items-center space-x-3">
+          <div className="flex max-w-full flex-wrap items-center gap-x-3 gap-y-2">
             <label className="mr-2">{t('Flags: ')}</label>
             <CheckboxGroup
               value={flags}

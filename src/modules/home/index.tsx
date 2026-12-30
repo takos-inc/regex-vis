@@ -131,7 +131,7 @@ function Home() {
   const graphShow = regex !== '' || (ast.body.length > 0 && !errorMsg)
   return (
     <div
-      className="flex-1 flex min-h-0"
+      className="flex-1 flex min-h-0 flex-col sm:flex-row"
     >
       <div className={clsx('flex-1 relative flex flex-col min-w-0 bg-graph-bg', { 'justify-center': !graphShow })}>
         {graphShow && (

@@ -79,7 +79,10 @@ function Editor({ defaultTab, collapsed }: Props) {
     <Tabs
       value={tabValue}
       onValueChange={(value: string) => setTabValue(value as Tab)}
-      className={clsx('flex flex-col h-[calc(100vh-64px)] py-4 border-l transition-width', collapsed ? 'w-[0px]' : 'w-[305px]')}
+      className={clsx(
+        'flex min-h-0 flex-col overflow-hidden border-t py-2 transition-[height,width] sm:h-[calc(100vh-64px)] sm:border-l sm:border-t-0 sm:py-4',
+        collapsed ? 'h-0 border-t-0 sm:w-0' : 'h-[min(42vh,340px)] w-full sm:w-[305px]',
+      )}
     >
       <TooltipProvider delayDuration={500}>
         <Tooltip>
@@ -104,7 +107,7 @@ function Editor({ defaultTab, collapsed }: Props) {
             <TabsTrigger value="test">{t('Test')}</TabsTrigger>
           </TabsList>
           <ScrollArea className="flex-1">
-            <div className="w-[305px] p-4 pt-0">
+            <div className="w-full p-4 pt-0 sm:w-[305px]">
               <TabsContent value="legend">
                 <LegendTab />
               </TabsContent>

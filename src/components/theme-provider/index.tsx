@@ -47,8 +47,16 @@ export function ThemeProvider({
   storageKey = 'theme',
   ...props
 }: ThemeProviderProps) {
+  const readStoredTheme = () => {
+    try {
+      return window.localStorage.getItem(storageKey) === 'dark' ? 'dark' : 'light'
+    } catch {
+      return 'light'
+    }
+  }
+
   const [theme, setTheme] = useState<Theme>(
-    () => localStorage.getItem(storageKey) === 'dark' ? 'dark' : 'light',
+    readStoredTheme,
   )
 
   useLayoutEffect(() => {
@@ -62,7 +70,11 @@ export function ThemeProvider({
   const value = useMemo(() => ({
     theme,
     setTheme: (theme: Theme) => {
-      localStorage.setItem(storageKey, theme)
+      try {
+        window.localStorage.setItem(storageKey, theme)
+      } catch {
+        // Keep the theme usable for this session when storage is unavailable.
+      }
       setTheme(theme)
     },
   }), [theme, storageKey])
